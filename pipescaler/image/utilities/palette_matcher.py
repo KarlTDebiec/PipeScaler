@@ -71,7 +71,7 @@ class PaletteMatcher(Utility):
         return matched
 
     @classmethod
-    def run(  # ty: ignore[invalid-method-override]
+    def run(  # ty: ignore[incompatible-method-override]
         cls, ref_img: Image.Image, fit_img: Image.Image
     ) -> Image.Image:
         """Match the palette of an image to a reference.

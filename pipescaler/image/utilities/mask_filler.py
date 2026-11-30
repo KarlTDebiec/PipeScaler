@@ -48,7 +48,7 @@ class MaskFiller(Utility):
     """Width and height of each image-processing workgroup."""
 
     @classmethod
-    def run(  # ty: ignore[invalid-method-override]
+    def run(  # ty: ignore[incompatible-method-override]
         cls, img: Image.Image, mask: Image.Image, mask_fill_mode: MaskFillMode
     ) -> Image.Image:
         """Erases masked pixels within an image.
