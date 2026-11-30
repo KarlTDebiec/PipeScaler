@@ -22,7 +22,7 @@ class LocalPaletteMatcher(Utility):
     """Matches the palette of one image to another, restricted to nearby colors."""
 
     @classmethod
-    def run(  # ty: ignore[invalid-method-override]
+    def run(  # ty: ignore[incompatible-method-override]
         cls, ref_img: Image.Image, fit_img: Image.Image, local_range: int = 1
     ) -> Image.Image:
         """Match the palette of an image to a reference.
