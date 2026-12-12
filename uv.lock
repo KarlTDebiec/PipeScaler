@@ -1016,7 +1016,7 @@ requires-dist = [
     { name = "torchvision", marker = "sys_platform != 'darwin' and extra == 'cuda'", specifier = ">=0.27.0", index = "https://download.pytorch.org/whl/cu130", conflict = { package = "pipescaler", extra = "cuda" } },
     { name = "vapoursynth", marker = "extra == 'temporalfix'", specifier = ">=82" },
     { name = "vapoursynth-bestsource", marker = "extra == 'temporalfix'", specifier = ">=23" },
-    { name = "vs-temporalfix", marker = "extra == 'temporalfix'", specifier = "==2.4.1" },
+    { name = "vs-temporalfix", marker = "extra == 'temporalfix'", specifier = "==2.4.2" },
     { name = "wgpu", specifier = ">=0.29.0" },
     { name = "xbrz-py", git = "https://github.com/ioistired/xbrz.py" },
 ]
@@ -1135,14 +1135,14 @@ wheels = [
 
 [[package]]
 name = "pytest-github-actions-annotate-failures"
-version = "0.4.2"
+version = "0.4.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/a0/bdb91581b03c41016c78e16b8ec36c34d8508206fcb30f1951c9cdff2e97/pytest_github_actions_annotate_failures-0.4.2.tar.gz", hash = "sha256:5dd18304512361788bc7b5c5c805db853f03f4950c6be09b088de6bab8e2e6c9", size = 12158, upload-time = "2026-06-19T15:59:17.445Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/20/3b/6e2d0ecc1d8bde46a6c5d264b9c39d4795164bfa6cb7782d9b86c9f0c2d8/pytest_github_actions_annotate_failures-0.4.3.tar.gz", hash = "sha256:f928cb11af8272ec3eadd51bba8e6395cc3d7f54cf2652b73127b2394f055854", size = 14065, upload-time = "2026-12-06T21:26:16.587Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/09/c44e658f3a27c588c2017d858c8b0fa962612af9b74326beabbf010c839c/pytest_github_actions_annotate_failures-0.4.2-py3-none-any.whl", hash = "sha256:02911cd3b55f235328a334f8ca6037a89944398b8e8b028c82de97111eff4071", size = 6151, upload-time = "2026-06-19T15:59:16.486Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/8e/026f853a991aeffc9cc3434b2146aa68e71c7159e6de92df20009bbfc798/pytest_github_actions_annotate_failures-0.4.3-py3-none-any.whl", hash = "sha256:6a9cb6ba8e437f9933d007334824d561bf9f452b05823cefd456b7f8dc240eeb", size = 6256, upload-time = "2026-12-06T21:26:15.735Z" },
 ]
 
 [[package]]
@@ -1172,15 +1172,15 @@ wheels = [
 
 [[package]]
 name = "reportlab"
-version = "5.1.2"
+version = "5.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "charset-normalizer" },
     { name = "pillow" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c8/b8/9fa1c49fbc6fb9f4c9f2445123af346792b7fef220152004b13ec51b37ee/reportlab-5.1.2.tar.gz", hash = "sha256:2d2785281fc435e39fb33eee7f8c10b10ffee626dad9de360310390aacaf2f38", size = 3794521, upload-time = "2026-11-25T16:08:24.398Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c0/03/60e7eff172e60f468638dc1c025e379dcca36c045ba2f12ad75b6a5fe410/reportlab-5.1.3.tar.gz", hash = "sha256:8e6a2d0fb4841072f214a147dcc4ea639e8e276f34e9742fbd1028495bd7aa6a", size = 3789869, upload-time = "2026-12-01T09:55:11.19Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/bb/603afbaa72589bd9519bef5d631c099407a6853465814e6a22b77a7b12d3/reportlab-5.1.2-py3-none-any.whl", hash = "sha256:8ec602de18aff4db94f3b5846f877e66edbcb42969c4100b2ae5dd69a7f3e84e", size = 2017267, upload-time = "2026-11-25T16:07:57.882Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/83/2aad21e8b33e2a3e04e20cf2b3d59bbd5951fce9e35a7818618f0b0a65ae/reportlab-5.1.3-py3-none-any.whl", hash = "sha256:1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372", size = 2017595, upload-time = "2026-12-01T09:55:08.624Z" },
 ]
 
 [[package]]
@@ -1874,7 +1874,7 @@ wheels = [
 
 [[package]]
 name = "vs-temporalfix"
-version = "2.4.1"
+version = "2.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -1887,9 +1887,9 @@ dependencies = [
     { name = "vapoursynth-vszip" },
     { name = "vapoursynth-zsmooth" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6e/2b/0522a1ae7715c6f563022de2ae4dd94eec31f1e7cf3eb5c6665f06e7defc/vs_temporalfix-2.4.1.tar.gz", hash = "sha256:9e46ef4fe8ee0558182f15a2232b929eff064afab62500a86a6a8a4c23d2a81e", size = 11394146, upload-time = "2026-09-16T20:42:20.141Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0e/20/562ac253c88f31792116c641b2cccacb4c38dfcea3250d780022b26c23b1/vs_temporalfix-2.4.2.tar.gz", hash = "sha256:874503f02c84fe51913bb936d89dcd538f05017f87cf09692d3b5de03c0bb0bb", size = 11394129, upload-time = "2026-11-30T20:52:01.523Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/70/7b/42cdcc6fec234b74047f49a50c38398c7e89f231fa90a19ebea0718b702d/vs_temporalfix-2.4.1-py3-none-any.whl", hash = "sha256:e55fe598cc62970ae9bb91f87495496236605cd40a77e3d64ad04c686495ca06", size = 11264829, upload-time = "2026-09-16T20:42:17.754Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/33/455be1bb99447d7b0c82dd4316eb002dea67dcec796e3af626fbfb6e236a/vs_temporalfix-2.4.2-py3-none-any.whl", hash = "sha256:cb6a8e39bc38ffbc6c65db23fbfebc00e44e0849305c6758ca9a0159cfb21bd2", size = 11264822, upload-time = "2026-11-30T20:51:59.133Z" },
 ]
 
 [[package]]
