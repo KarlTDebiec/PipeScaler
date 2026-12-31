@@ -36,6 +36,10 @@ __all__ = [
 ]
 
 
+# The seven-frame model API is validated against the project dependency pin
+_TEMPORALFIX_VERSION = "2.4.2"
+
+
 def build_temporal_clip(
     source: VideoInput, settings: TemporalFixSettings, frame_range: tuple[int, int]
 ) -> Any:
@@ -104,9 +108,10 @@ def import_temporal_runtime(backend: str) -> tuple[ModuleType, ModuleType]:
     try:
         vs = import_vapoursynth()
         temporalfix = import_vs_temporalfix()
-        if version("vs_temporalfix") != "2.4.1":
+        if version("vs_temporalfix") != _TEMPORALFIX_VERSION:
             raise RuntimeError(
-                "This adapter requires vs_temporalfix 2.4.1's seven-frame model API"
+                f"This adapter requires vs_temporalfix {_TEMPORALFIX_VERSION}'s "
+                "seven-frame model API"
             )
         if vs.__version__.release_major < 74:
             raise RuntimeError("VapourSynth R74 or newer is required")
@@ -123,7 +128,7 @@ def import_temporal_runtime(backend: str) -> tuple[ModuleType, ModuleType]:
     except (ImportError, AttributeError, OSError) as exc:
         raise RuntimeError(
             "TemporalFix requires VapourSynth R74+, "
-            "vs_temporalfix 2.4.1, and the selected backend"
+            f"vs_temporalfix {_TEMPORALFIX_VERSION}, and the selected backend"
         ) from exc
     return vs, temporalfix
 

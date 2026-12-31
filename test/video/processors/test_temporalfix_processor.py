@@ -9,6 +9,7 @@ from contextlib import nullcontext
 from os import getpid
 from pathlib import Path
 from threading import get_ident
+from tomllib import load
 from types import SimpleNamespace
 from typing import Any
 from unittest.mock import Mock
@@ -26,6 +27,19 @@ from pipescaler.video.core.temporalfix_runtime import (
 from pipescaler.video.core.temporalfix_settings import TemporalFixSettings
 from pipescaler.video.core.video_input import VideoInput
 from pipescaler.video.processors import TemporalFixProcessor
+
+
+@pytest.fixture
+def temporalfix_version() -> str:
+    """Return the exact TemporalFix version declared in the optional extra."""
+    pyproject_path = Path(__file__).resolve().parents[3] / "pyproject.toml"
+    with pyproject_path.open("rb") as stream:
+        dependencies = load(stream)["project"]["optional-dependencies"]["temporalfix"]
+    return next(
+        dependency.removeprefix("vs-temporalfix==")
+        for dependency in dependencies
+        if dependency.startswith("vs-temporalfix==")
+    )
 
 
 def test_changed_metadata_prevents_rendering(
@@ -483,7 +497,10 @@ def test_invalid_settings(options: dict[str, Any]):
 @pytest.mark.parametrize("available", [False, True])
 @pytest.mark.parametrize("fallback", ["0", "1"])
 def test_mps_runtime_requirements(
-    monkeypatch: pytest.MonkeyPatch, available: bool, fallback: str
+    monkeypatch: pytest.MonkeyPatch,
+    available: bool,
+    fallback: str,
+    temporalfix_version: str,
 ):
     """Require MPS availability while honoring the user's CPU fallback setting.
 
@@ -491,6 +508,7 @@ def test_mps_runtime_requirements(
         monkeypatch: fixture for replacing runtime discovery
         available: whether MPS is available
         fallback: requested CPU fallback setting
+        temporalfix_version: version pinned by the optional extra
     """
     module = "pipescaler.video.core.temporalfix_runtime"
     vs = SimpleNamespace(__version__=SimpleNamespace(release_major=82))
@@ -498,7 +516,7 @@ def test_mps_runtime_requirements(
     monkeypatch.setattr(f"{module}.import_vapoursynth", lambda: vs)
     monkeypatch.setattr(f"{module}.import_vs_temporalfix", lambda: temporalfix)
     monkeypatch.setattr(f"{module}.torch.backends.mps.is_available", lambda: available)
-    monkeypatch.setattr(f"{module}.version", lambda _name: "2.4.1")
+    monkeypatch.setattr(f"{module}.version", lambda _name: temporalfix_version)
     monkeypatch.setenv("PYTORCH_ENABLE_MPS_FALLBACK", fallback)
     if available:
         assert import_temporal_runtime("mps") == (vs, temporalfix)
@@ -607,6 +625,32 @@ def test_render_failure_preserves_destination(
     assert error.value is failure
     assert destination_path.read_bytes() == b"previous valid destination"
     assert not list(tmp_path.glob(".temporalfix-*"))
+
+
+@pytest.mark.parametrize("matches_pin", [True, False])
+def test_runtime_version_matches_optional_dependency(
+    monkeypatch: pytest.MonkeyPatch, matches_pin: bool, temporalfix_version: str
+):
+    """Accept the declared dependency and reject an unsupported model API.
+
+    Arguments:
+        monkeypatch: fixture for replacing native imports and package metadata
+        matches_pin: whether the simulated installed version matches the pin
+        temporalfix_version: version pinned by the optional extra
+    """
+    module = "pipescaler.video.core.temporalfix_runtime"
+    vs = SimpleNamespace(__version__=SimpleNamespace(release_major=82))
+    temporalfix = SimpleNamespace()
+    installed_version = temporalfix_version if matches_pin else "0.0.0"
+    monkeypatch.setattr(f"{module}.import_vapoursynth", lambda: vs)
+    monkeypatch.setattr(f"{module}.import_vs_temporalfix", lambda: temporalfix)
+    monkeypatch.setattr(f"{module}.version", lambda _name: installed_version)
+    if matches_pin:
+        assert import_temporal_runtime("cpu") == (vs, temporalfix)
+    else:
+        with pytest.raises(RuntimeError, match="seven-frame model API") as excinfo:
+            import_temporal_runtime("cpu")
+        assert temporalfix_version in str(excinfo.value)
 
 
 @pytest.mark.parametrize("operation", ["inspect", "process", "render_range"])
